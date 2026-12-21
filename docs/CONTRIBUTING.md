@@ -20,8 +20,7 @@
 
 ### Requisitos
 
-- **Node.js** >= 18
-- **pnpm** (package manager del proyecto)
+- [Bun](https://bun.sh/) 1.5.0 para instalar dependencias y ejecutar los scripts
 
 ### Configuración del Entorno
 
@@ -31,26 +30,30 @@ git clone https://github.com/TU-USUARIO/dev-night-talks.git
 cd dev-night-talks
 
 # 2. Instala dependencias
-pnpm install
+bun install
 
 # 3. Inicia el servidor de desarrollo
-pnpm dev
+bun run dev
 
 # 4. Verifica que todo funcione
-pnpm build
-pnpm lint
+bun run build
+bun lint
 ```
 
 ### Comandos Disponibles
 
-| Comando        | Descripción                              |
-| -------------- | ---------------------------------------- |
-| `pnpm dev`     | Inicia el servidor de desarrollo con HMR |
-| `pnpm build`   | Type check + build de producción         |
-| `pnpm lint`    | Ejecuta ESLint                           |
-| `pnpm preview` | Previsualiza el build de producción      |
+| Comando           | Descripción                                |
+| ----------------- | ------------------------------------------ |
+| `bun run dev`     | Inicia el servidor de desarrollo con HMR   |
+| `bun run build`   | Type check + build de producción           |
+| `bun lint`        | Análisis estático con Bun                  |
+| `bun check`       | Verifica los tipos de TypeScript           |
+| `bun fmt`         | Formatea los archivos del proyecto         |
+| `bun fmt --check` | Verifica el formato sin modificar archivos |
+| `bun test`        | Ejecuta las pruebas de `tests/`            |
+| `bun run preview` | Previsualiza el build de producción        |
 
-> **Importante:** Antes de hacer push, siempre ejecuta `pnpm build` y `pnpm lint` para verificar que tu código no tenga errores.
+> **Importante:** Antes de hacer push, siempre ejecuta `bun run build` y `bun lint` para verificar que tu código no tenga errores.
 
 ---
 
@@ -191,8 +194,8 @@ git rebase -i HEAD~N
 ### Antes de Crear un PR
 
 - [ ] Tu rama está actualizada con `main`
-- [ ] `pnpm build` pasa sin errores
-- [ ] `pnpm lint` pasa sin warnings
+- [ ] `bun run build` pasa sin errores
+- [ ] `bun lint` pasa sin warnings
 - [ ] Has revisado tu propio código
 - [ ] Los commits siguen la convención
 
@@ -223,8 +226,8 @@ Descripción clara y concisa de los cambios realizados.
 ## Checklist
 
 - [ ] El código sigue las convenciones del proyecto
-- [ ] `pnpm build` pasa sin errores
-- [ ] `pnpm lint` pasa sin warnings
+- [ ] `bun run build` pasa sin errores
+- [ ] `bun lint` pasa sin warnings
 - [ ] He revisado mi propio código
 - [ ] Los commits siguen la convención de commits
 

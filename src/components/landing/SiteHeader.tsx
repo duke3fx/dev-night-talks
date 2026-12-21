@@ -5,12 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { TransitionLink } from '@/components/layout/TransitionLink';
 
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -61,13 +56,7 @@ function PipeSeparator({ delay, className }: { delay: number; className?: string
 
 function NavButton({ item, delay }: { item: NavItem; delay: number }) {
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      asChild
-      className="px-1.5 nav-item-anim xl:px-2.5"
-      style={{ animationDelay: `${delay}ms` }}
-    >
+    <Button variant="ghost" size="sm" asChild className="px-1.5 nav-item-anim xl:px-2.5" style={{ animationDelay: `${delay}ms` }}>
       <Link to={item.to}>{item.label}</Link>
     </Button>
   );
@@ -77,12 +66,7 @@ function SectionsDropdown({ delay }: { delay: number }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="px-1.5 nav-item-anim xl:px-2.5"
-          style={{ animationDelay: `${delay}ms` }}
-        >
+        <Button variant="ghost" size="sm" className="px-1.5 nav-item-anim xl:px-2.5" style={{ animationDelay: `${delay}ms` }}>
           Secciones
           <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} aria-hidden />
         </Button>

@@ -57,8 +57,8 @@ type Event = {
 - [ ] Agregar fallback de imagen en tarjetas
 - [ ] Agregar `aria-labelledby` y atributos de accesibilidad
 - [ ] Agregar link a Meetup en eventos próximos
-- [ ] Verificar con `pnpm build` que no hay errores de TypeScript
-- [ ] Verificar con `pnpm lint` que no hay errores de estilo
+- [ ] Verificar con `bun run build` que no hay errores de TypeScript
+- [ ] Verificar con `bun lint` que no hay errores de estilo
 
 ---
 
@@ -97,7 +97,7 @@ type Speaker = {
 - [ ] Agregar fallback de imagen con `onError`
 - [ ] Agregar links a redes sociales con `target="_blank" rel="noopener noreferrer"`
 - [ ] Agregar accesibilidad (`aria-labelledby`, `sr-only` headings)
-- [ ] Verificar con `pnpm build` y `pnpm lint`
+- [ ] Verificar con `bun run build` y `bun lint`
 
 ---
 
@@ -135,7 +135,7 @@ type GalleryPhoto = {
 - [ ] Implementar grid con CSS columns o masonry
 - [ ] Agregar `onError` fallback para imágenes rotas
 - [ ] (Opcional) Implementar lightbox con Dialog de shadcn
-- [ ] Verificar con `pnpm build` y `pnpm lint`
+- [ ] Verificar con `bun run build` y `bun lint`
 
 ---
 
@@ -157,7 +157,7 @@ Página con las reglas y expectativas de comportamiento de la comunidad.
 - [ ] Estructurar contenido en secciones con headings jerárquicos
 - [ ] Agregar enlace a `/conduct` en el `SiteFooter`
 - [ ] Agregar accesibilidad (`aria-labelledby`)
-- [ ] Verificar con `pnpm build` y `pnpm lint`
+- [ ] Verificar con `bun run build` y `bun lint`
 
 ---
 
@@ -180,7 +180,7 @@ Formulario o información de contacto para comunicarse con los organizadores.
 - [ ] (Opcional) Implementar formulario con validación usando shadcn `Form`
 - [ ] Agregar enlaces externos con `target="_blank" rel="noopener noreferrer"`
 - [ ] Agregar link a `/contact` en el `SiteFooter`
-- [ ] Verificar con `pnpm build` y `pnpm lint`
+- [ ] Verificar con `bun run build` y `bun lint`
 
 ---
 
@@ -225,7 +225,7 @@ type SponsorPlan = {
 - [ ] Implementar tarjetas de planes con Card de shadcn
 - [ ] Agregar CTA con link a contacto o email
 - [ ] Agregar link a `/sponsors` en el `SiteFooter`
-- [ ] Verificar con `pnpm build` y `pnpm lint`
+- [ ] Verificar con `bun run build` y `bun lint`
 
 ---
 
@@ -260,7 +260,7 @@ type Resource = {
 - [ ] Implementar agrupación por categoría
 - [ ] Agregar iconos por tipo de recurso
 - [ ] Agregar links externos con `target="_blank" rel="noopener noreferrer"`
-- [ ] Verificar con `pnpm build` y `pnpm lint`
+- [ ] Verificar con `bun run build` y `bun lint`
 
 ---
 
@@ -277,4 +277,4 @@ Cada página nueva debe seguir estas reglas:
 7. **Imágenes**: siempre con `onError` fallback
 8. **Tipado**: TypeScript estricto, usar `type` no `interface`
 9. **Imports**: orden React → third-party → `@/` → CSS, sin punto y coma
-10. **Verificación**: correr `pnpm build` y `pnpm lint` antes de abrir PR
+10. **Verificación**: correr `bun run build` y `bun lint` antes de abrir PR
