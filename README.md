@@ -5,24 +5,27 @@ Sitio de la comunidad **Dev Night Talks** (Villahermosa): landing con informaci�
 ## Stack
 
 - [React](https://react.dev/) 19 y [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vite.dev/) 8
-- [Tailwind CSS](https://tailwindcss.com/) 4 con plugin de Vite
+- [Bun](https://bun.sh/) 1.5.0 para desarrollo, compilación y pruebas
+- [Tailwind CSS](https://tailwindcss.com/) 4 con `bun-plugin-tailwind`
 - [shadcn/ui](https://ui.shadcn.com/) (Radix) y [Hugeicons](https://hugeicons.com/)
 - [React Router](https://reactrouter.com/) 7
 
 ## Requisitos
 
-- Node.js reciente (LTS recomendado)
-- [pnpm](https://pnpm.io/) (el repo incluye `pnpm-lock.yaml`)
+Instala [Bun](https://bun.sh/) 1.5.0 y ejecuta `bun install --frozen-lockfile` desde la raíz del repositorio.
 
 ## Scripts
 
-| Comando        | Descripción                          |
-| -------------- | ------------------------------------ |
-| `pnpm dev`     | Servidor de desarrollo con HMR       |
-| `pnpm build`   | `tsc -b` y compilación de producción |
-| `pnpm preview` | Vista previa del build estático      |
-| `pnpm lint`    | ESLint                               |
+| Comando           | Descripción                                |
+| ----------------- | ------------------------------------------ |
+| `bun run dev`     | Servidor de desarrollo con HMR             |
+| `bun run build`   | `bun check` y compilación de producción    |
+| `bun run preview` | Vista previa del build estático            |
+| `bun lint`        | Análisis estático con Bun                  |
+| `bun check`       | Verifica los tipos de TypeScript           |
+| `bun fmt`         | Formatea los archivos del proyecto         |
+| `bun fmt --check` | Verifica el formato sin modificar archivos |
+| `bun test`        | Ejecuta las pruebas de `tests/`            |
 
 ## Rutas
 

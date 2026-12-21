@@ -1,7 +1,5 @@
 import type { BlogPost } from '@/types/blog';
 
-const postFiles = import.meta.glob('../../content/blog/*.md', { query: '?raw', import: 'default' });
-
 function parseFrontmatter(raw: string): { frontmatter: Record<string, string | string[]>; content: string } {
   const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) return { frontmatter: {}, content: raw };
@@ -41,8 +39,7 @@ function slugFromFilename(filepath: string): string {
   return filename.replace(/^\d+-/, '').replace(/\.md$/, '');
 }
 
-async function loadPost(filepath: string): Promise<BlogPost> {
-  const raw = (await postFiles[filepath]()) as string;
+function parsePost(filepath: string, raw: string): BlogPost {
   const { frontmatter, content } = parseFrontmatter(raw);
 
   return {
@@ -62,8 +59,15 @@ async function loadPost(filepath: string): Promise<BlogPost> {
 // descarga y parsea todos los markdown dos veces.
 let postsCache: Promise<BlogPost[]> | null = null;
 
+async function fetchPosts(): Promise<BlogPost[]> {
+  const response = await fetch('/posts.json');
+  if (!response.ok) throw new Error('No se pudieron cargar las publicaciones');
+  const files: Record<string, string> = await response.json();
+  return Object.entries(files).map(([file, raw]) => parsePost(file, raw));
+}
+
 export function getAllPosts(): Promise<BlogPost[]> {
-  postsCache ??= Promise.all(Object.keys(postFiles).map(loadPost))
+  postsCache ??= fetchPosts()
     .then((posts) => posts.sort((a, b) => b.date.localeCompare(a.date)))
     .catch((error) => {
       postsCache = null; // permite reintentar tras un fallo de red

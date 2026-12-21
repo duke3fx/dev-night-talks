@@ -1,6 +1,0 @@
-node_modules/
-.agents/
-skills-lock.json
-pnpm-lock.yaml
-dist/
-src/components/ui/

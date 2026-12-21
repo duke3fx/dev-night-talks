@@ -41,7 +41,7 @@ const steps: Step[] = [
   {
     title: 'Fork y clona el repo',
     description:
-      'Haz fork del repositorio y clonalo en tu maquina. Luego instala las dependencias con pnpm install e inicia el servidor de desarrollo con pnpm dev.',
+      'Haz fork del repositorio y clonalo en tu maquina. Luego instala las dependencias con bun install e inicia el servidor de desarrollo con bun run dev.',
     icon: GitForkIcon,
   },
   {
@@ -53,7 +53,7 @@ const steps: Step[] = [
   {
     title: 'Implementa y verifica',
     description:
-      'Haz tus cambios siguiendo las convenciones del proyecto. Antes de commitear, ejecuta pnpm build y pnpm lint para asegurar que todo esta correcto.',
+      'Haz tus cambios siguiendo las convenciones del proyecto. Antes de commitear, ejecuta bun run build y bun lint para asegurar que todo esta correcto.',
     icon: CheckCircle,
   },
   {
@@ -93,7 +93,7 @@ const faqs: Faq[] = [
   {
     question: 'Mi PR sera rechazado si no es perfecto?',
     answer:
-      'No. Los revisores te daran feedback constructivo para mejorar. Lo importante es que tu codigo pase pnpm build y pnpm lint, y que siga las convenciones basicas del proyecto.',
+      'No. Los revisores te daran feedback constructivo para mejorar. Lo importante es que tu codigo pase bun run build y bun lint, y que siga las convenciones basicas del proyecto.',
   },
   {
     question: 'Puedo sugerir nuevas funcionalidades?',

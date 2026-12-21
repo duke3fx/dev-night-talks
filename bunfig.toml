@@ -1,0 +1,18 @@
+[lint.rules]
+"react/rules-of-hooks" = "error"
+"react/exhaustive-deps" = "warn"
+"react/only-export-components" = "warn"
+
+[[lint.overrides]]
+files = ["src/components/ui/**/*.tsx"]
+[lint.overrides.rules]
+"react/only-export-components" = "off"
+
+[fmt]
+printWidth = 140
+singleQuote = true
+semi = true
+ignorePatterns = ["dist/**", ".agents/**", "skills-lock.json", "bun.lock", "src/components/ui/**"]
+
+[serve.static]
+plugins = ["bun-plugin-tailwind"]
