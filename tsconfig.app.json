@@ -8,7 +8,7 @@
     "useDefineForClassFields": true,
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "types": [],
+    "types": ["bun"],
     "skipLibCheck": true,
 
     /* Bundler mode */

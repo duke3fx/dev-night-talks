@@ -1,6 +1,6 @@
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { cn } from '@/lib/utils';
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { cn } from "@/lib/utils"
 
 export function FinalCtaSection() {
   return (
@@ -13,12 +13,12 @@ export function FinalCtaSection() {
         <p className="max-w-xl text-sm text-muted-foreground">
           Únete al grupo en Meetup para ver fechas, confirmar asistencia y estar al tanto de anuncios y próximos encuentros.
         </p>
-        <Button className={cn('landing-cta')} size="lg" asChild>
+        <Button className={cn("landing-cta")} size="lg" asChild>
           <a href="https://www.meetup.com/dev-night-talks" target="_blank" rel="noopener noreferrer">
             Unirse en Meetup
           </a>
         </Button>
       </div>
     </section>
-  );
+  )
 }

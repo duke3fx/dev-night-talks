@@ -1,9 +1,9 @@
-import { ArrowRight01Icon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { TransitionLink } from '@/components/layout/TransitionLink';
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { TransitionLink } from "@/components/layout/TransitionLink"
 
 export function HeroSection() {
   return (
@@ -17,12 +17,12 @@ export function HeroSection() {
           tecnología y la innovación.
         </p>
       </div>
-      <Button className={cn('landing-cta')} size="lg" asChild>
+      <Button className={cn("landing-cta")} size="lg" asChild>
         <TransitionLink to="/join">
-          Join the Conversation
+          Únete a la conversación
           <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" strokeWidth={2} />
         </TransitionLink>
       </Button>
     </section>
-  );
+  )
 }

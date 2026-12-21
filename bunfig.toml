@@ -10,9 +10,20 @@ files = ["src/components/ui/**/*.tsx"]
 
 [fmt]
 printWidth = 140
-singleQuote = true
-semi = true
-ignorePatterns = ["dist/**", ".agents/**", "skills-lock.json", "bun.lock", "src/components/ui/**"]
+singleQuote = false
+semi = false
+ignorePatterns = [
+  "dist/**",
+  "test-results/**",
+  "playwright-report/**",
+  ".agents/**",
+  "skills-lock.json",
+  "bun.lock",
+  "src/components/ui/**",
+]
 
 [serve.static]
 plugins = ["bun-plugin-tailwind"]
+
+[test]
+pathIgnorePatterns = ["**/e2e/**"]

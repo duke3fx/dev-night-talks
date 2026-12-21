@@ -1,29 +1,30 @@
-import { Button } from '@/components/ui/button';
-import { GithubDark } from '@/components/ui/svgs/githubDark';
-import { Instagram } from '@/components/ui/svgs/instagram';
-import { Tiktok } from '@/components/ui/svgs/tiktok';
-import { Separator } from '@/components/ui/separator';
-import { TransitionLink } from '@/components/layout/TransitionLink';
+import { Button } from "@/components/ui/button"
+import { GithubDark } from "@/components/ui/svgs/githubDark"
+import { Instagram } from "@/components/ui/svgs/instagram"
+import { Tiktok } from "@/components/ui/svgs/tiktok"
+import { Separator } from "@/components/ui/separator"
+import { TransitionLink } from "@/components/layout/TransitionLink"
+import { buildTime } from "@/lib/buildTime"
 
-const year = new Date().getFullYear();
+const year = new Date(buildTime).getUTCFullYear()
 
 const social = [
   {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/devnighttalks/',
+    label: "Instagram",
+    href: "https://www.instagram.com/devnighttalks/",
     Icon: Instagram,
   },
   {
-    label: 'TikTok',
-    href: 'https://www.tiktok.com/@devnighttalks',
+    label: "TikTok",
+    href: "https://www.tiktok.com/@devnighttalks",
     Icon: Tiktok,
   },
   {
-    label: 'Repositorio en GitHub',
-    href: 'https://github.com/diegodev18/dev-night-talks',
+    label: "Repositorio en GitHub",
+    href: "https://github.com/diegodev18/dev-night-talks",
     Icon: GithubDark,
   },
-] as const;
+] as const
 
 export function SiteFooter() {
   return (
@@ -50,5 +51,5 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
-  );
+  )
 }

@@ -1,18 +1,18 @@
-import { AwsDark } from '@/components/ui/svgs/awsDark';
-import { GithubWordmarkDark } from '@/components/ui/svgs/githubWordmarkDark';
-import { Kai } from '@/components/ui/svgs/kai';
-import { Lati } from '@/components/ui/svgs/lati';
-import TavoDev from '@/components/ui/svgs/tavoDev';
+import { AwsDark } from "@/components/ui/svgs/awsDark"
+import { GithubWordmarkDark } from "@/components/ui/svgs/githubWordmarkDark"
+import { Kai } from "@/components/ui/svgs/kai"
+import { Lati } from "@/components/ui/svgs/lati"
+import TavoDev from "@/components/ui/svgs/tavoDev"
 
 const partnerClass =
-  'block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring hover:scale-110 transition-all duration-100';
+  "block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring hover:scale-110 transition-all duration-100"
 
 export function PartnersSection() {
   return (
     <section id="partners" className="scroll-mt-24 flex flex-col gap-8" aria-labelledby="partners-heading">
-      <p id="partners-heading" className="text-center text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
-        Partners
-      </p>
+      <h2 id="partners-heading" className="text-center text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
+        Aliados
+      </h2>
       <div className="flex flex-wrap items-center justify-center gap-x-14 gap-y-10">
         <a
           href="https://www.meetup.com/aws-ug-villahermosa/"
@@ -37,5 +37,5 @@ export function PartnersSection() {
         </a>
       </div>
     </section>
-  );
+  )
 }
