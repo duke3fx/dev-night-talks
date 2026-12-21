@@ -53,7 +53,7 @@ bun lint
 | `bun test`        | Ejecuta las pruebas de `tests/`            |
 | `bun run preview` | Previsualiza el build de producción        |
 
-> **Importante:** Antes de hacer push, siempre ejecuta `bun run build` y `bun lint` para verificar que tu código no tenga errores.
+La integración continua ejecuta `bun fmt --check`, `bun lint`, `bun test`, `bun run build` y `bun run test:e2e`. Para las pruebas de navegador instala Chromium con `bunx playwright install chromium --only-shell`.
 
 ---
 
@@ -254,12 +254,12 @@ Cualquier información relevante para los revisores.
 
 ```typescript
 // Orden: React/hooks → third-party → interno (@/) → CSS
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from "react"
+import { Link } from "react-router-dom"
 
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import '@/styles/index.css';
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import "@/styles/index.css"
 ```
 
 - Usa `@/*` para imports relativos a `src/`

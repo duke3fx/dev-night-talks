@@ -8,10 +8,13 @@ bun check        # Check TypeScript
 bun lint         # Lint JavaScript and TypeScript
 bun fmt          # Format files in place
 bun fmt --check  # Verify formatting without writing
-bun test         # Run tests in tests/
+bun test         # Run unit tests
 bun run build    # Type check and build for production
 bun run preview  # Preview production build
+bun run test:e2e # Test the production build with Playwright
 ```
+
+Run `bun run build` before browser tests. Install Chromium once with `bunx playwright install chromium --only-shell`.
 
 ## Project Structure
 

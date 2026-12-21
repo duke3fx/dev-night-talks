@@ -5,14 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "bun scripts/serve.ts",
-    "build": "bun check && bun scripts/build.ts",
+    "build": "bun check && NODE_ENV=production bun scripts/build.ts",
     "lint": "bun lint --no-script",
     "preview": "bun scripts/serve.ts --preview",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
     "fmt": "bun fmt --no-script",
     "test": "bun test",
-    "check": "bun check --no-script"
+    "check": "bun check --no-script",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
@@ -21,8 +22,8 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "radix-ui": "^1.4.3",
-    "react": "19.3.0-canary-80b1cab3-20260331",
-    "react-dom": "19.3.0-canary-80b1cab3-20260331",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.13.2",
     "rehype-slug": "^6.0.0",
@@ -37,7 +38,11 @@
     "@types/node": "^24.12.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "bun-plugin-tailwind": "^0.1.2"
+    "bun-plugin-tailwind": "^0.1.2",
+    "@axe-core/playwright": "^4.14.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "@playwright/test": "^1.66.1",
+    "yaml": "^2.9.1"
   },
   "packageManager": "bun@1.5.0"
 }

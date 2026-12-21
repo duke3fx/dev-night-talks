@@ -1,10 +1,11 @@
-import { PinLocation01Icon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
-
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
+import { TransitionLink } from "@/components/layout/TransitionLink"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import { formatEventDate, getUpcomingEvents } from "@/lib/events"
+import { useEventClock } from "@/lib/use-event-clock"
 
 export function UpcomingEventSection() {
+  const [next] = getUpcomingEvents(useEventClock())
   return (
     <section id="evento" className="scroll-mt-24 grid gap-10 lg:grid-cols-2 lg:items-center" aria-labelledby="event-heading">
       <div className="flex justify-center lg:justify-start">
@@ -14,24 +15,36 @@ export function UpcomingEventSection() {
             alt="Asistentes y organizadores en un meetup de Dev Night Talks"
             width={640}
             height={554}
-            fetchPriority="high"
+            loading="lazy"
+            decoding="async"
           />
-          <AvatarFallback className="bg-muted text-lg font-medium text-muted-foreground">Comunidad</AvatarFallback>
+          <AvatarFallback>Comunidad</AvatarFallback>
         </Avatar>
       </div>
-      <div className="flex flex-col gap-4">
-        <Badge variant="outline" className="w-fit uppercase tracking-widest">
-          Próximo evento
-        </Badge>
-        <h2 id="event-heading" className="font-heading text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
-          Este jueves 7:00 PM
+      <div className="flex flex-col items-start gap-4">
+        <h2 id="event-heading" className="font-heading text-2xl font-semibold tracking-tight text-link sm:text-3xl">
+          Próximo encuentro
         </h2>
-        <p className="flex flex-wrap items-start gap-2 text-sm text-muted-foreground">
-          <HugeiconsIcon icon={PinLocation01Icon} className="mt-0.5 shrink-0" />
-          <span>LATI.mx, Plaza deportiva (La Mega), 1er piso sobre el banco HSBC, Villahermosa.</span>
-        </p>
-        <p className="text-sm text-muted-foreground sm:text-base">Conoce a la comunidad tech. Comparte conocimiento y crece juntos.</p>
+        {next ? (
+          <>
+            <h3 className="font-heading text-lg">{next.title}</h3>
+            <p className="text-sm text-muted-foreground">
+              <time dateTime={next.startsAt}>{formatEventDate(next.startsAt)}</time>
+            </p>
+            <p className="text-sm">{next.location}</p>
+            <Button asChild>
+              <TransitionLink to={`/events/${next.id}`}>Ver el evento</TransitionLink>
+            </Button>
+          </>
+        ) : (
+          <>
+            <p className="text-muted-foreground">Aún no hay una fecha confirmada para el próximo encuentro.</p>
+            <Button variant="outline" asChild>
+              <TransitionLink to="/events">Explorar eventos anteriores</TransitionLink>
+            </Button>
+          </>
+        )}
       </div>
     </section>
-  );
+  )
 }

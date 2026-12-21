@@ -1,44 +1,23 @@
-import { addTransitionType, startTransition } from 'react';
-import { Link, type LinkProps, useNavigate } from 'react-router-dom';
+import { Link, type LinkProps } from "react-router-dom"
 
-import { prefetchRoute } from '@/lib/prefetch';
+import { prefetchRoute } from "@/lib/prefetch"
 
-type TransitionLinkProps = LinkProps & {
-  transitionType?: string;
-};
-
-export function TransitionLink({ transitionType = 'nav-forward', ...props }: TransitionLinkProps) {
-  const navigate = useNavigate();
-  const to = typeof props.to === 'string' ? props.to : props.to.pathname || '/';
-
+export function TransitionLink({ onPointerEnter, onFocus, ...props }: LinkProps) {
   return (
     <Link
       {...props}
-      onPointerEnter={(e) => {
-        props.onPointerEnter?.(e);
-        prefetchRoute(to);
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event)
+        if (!event.defaultPrevented && event.currentTarget.origin === window.location.origin) {
+          prefetchRoute(event.currentTarget.pathname)
+        }
       }}
-      onFocus={(e) => {
-        props.onFocus?.(e);
-        prefetchRoute(to);
-      }}
-      onClick={(e) => {
-        props.onClick?.(e);
-        if (!e.defaultPrevented) {
-          e.preventDefault();
-          const run = () => navigate(to);
-          if (typeof document !== 'undefined' && 'startViewTransition' in document) {
-            document.startViewTransition(() => {
-              startTransition(() => {
-                addTransitionType(transitionType);
-                run();
-              });
-            });
-          } else {
-            startTransition(run);
-          }
+      onFocus={(event) => {
+        onFocus?.(event)
+        if (!event.defaultPrevented && event.currentTarget.origin === window.location.origin) {
+          prefetchRoute(event.currentTarget.pathname)
         }
       }}
     />
-  );
+  )
 }
